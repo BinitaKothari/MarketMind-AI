@@ -5,12 +5,29 @@ import plotly.express as px
 from pathlib import Path
 
 from demo_ai import generate_insight
+from forecast_dashboard import show_forecasting_dashboard
+
 # Page configuration
 st.set_page_config(
     page_title="MarketMind AI",
     page_icon="📊",
     layout="wide"
 )
+
+
+# MarketMind AI Navigation
+
+page = st.sidebar.radio(
+    "MarketMind AI Modules",
+    [
+        "Marketing Analytics",
+        "Sales Forecasting"
+    ]
+)
+
+if page == "Sales Forecasting":
+    show_forecasting_dashboard()
+    st.stop()
 
 st.title("MarketMind AI")
 st.subheader("AI-Powered Marketing Analytics Copilot")
